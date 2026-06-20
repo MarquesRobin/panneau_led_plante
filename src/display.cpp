@@ -21,18 +21,24 @@ void initialiserOLED() {
 
 void afficherMenu(int selection) {
     if (!ecranOLEDInitialise) return;
-    const char* modes[] = { "Affichage", "Manuel", "Acquisition" };
+    const char* modes[] = { "Affichage", "Manuel", "Acquisition", "Parametres" };
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
     display.setCursor(0, 0);
     display.println("--- MENU ---");
-    for (int i = 0; i < 3; i++) {
-        display.setCursor(0, 16 + i * 16);
+    for (int i = 0; i < 4; i++) {
+        display.setCursor(0, 16 + i * 12);
         display.print(i == selection ? "> " : "  ");
         display.println(modes[i]);
     }
     display.display();
+}
+
+void afficherModeParametres(float seuilActuel) {
+    char ligne[20];
+    snprintf(ligne, sizeof(ligne), "Seuil: %.2f V", seuilActuel);
+    afficher4LignesOLED("PARAMETRES", ligne, "< encodeur >", "BP: retour menu");
 }
 
 void afficherModeManuel(int enCours, int applique) {

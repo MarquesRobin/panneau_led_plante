@@ -32,12 +32,13 @@ enum Etat { VEILLE, CAPTURE_POST, TRAITEMENT_SD };
 Etat etatActuel = VEILLE;
 
 // --- Mode principal ---
-enum ModePrincipal { MENU, MODE_AFFICHAGE, MODE_MANUEL, MODE_ACQUISITION };
+enum ModePrincipal { MENU, MODE_AFFICHAGE, MODE_MANUEL, MODE_ACQUISITION, MODE_PARAMETRES };
 ModePrincipal modePrincipal = MENU;
 
-int selectionMenu       = 0;
-int pourcentageEnCours  = 0;
-int pourcentageApplique = 0;
+int   selectionMenu       = 0;
+int   pourcentageEnCours  = 0;
+int   pourcentageApplique = 0;
+float seuil_tension_actuel = SEUIL_TENSION;
 
 // ------------------- SETUP -------------------
 void setup() {
@@ -99,7 +100,7 @@ void loop() {
                     tampon[indexCourant][1] = derniere_lecture_1;
                     indexCourant = (indexCourant + 1) % TAILLE_TOTALE;
 
-                    if (derniere_lecture_0 >= (SEUIL_TENSION / ADS1115_VOLT_PAR_BIT)) {
+                    if (derniere_lecture_0 >= (seuil_tension_actuel / ADS1115_VOLT_PAR_BIT)) {
                         etatActuel = CAPTURE_POST;
                         echantillonsCapturesPost = 0;
                         tempsPrecedentVeilleSD = tempsActuel;
@@ -129,7 +130,7 @@ void loop() {
 
         case MENU:
             if (delta != 0) {
-                selectionMenu = (selectionMenu + delta + 3) % 3;
+                selectionMenu = (selectionMenu + delta + 4) % 4;
                 afficherMenu(selectionMenu);
             }
             if (courtPresse) {
@@ -139,7 +140,7 @@ void loop() {
                 } else if (selectionMenu == 1) {
                     modePrincipal = MODE_MANUEL;
                     afficherModeManuel(pourcentageEnCours, pourcentageApplique);
-                } else {
+                } else if (selectionMenu == 2) {
                     modePrincipal = MODE_ACQUISITION;
                     etatActuel = VEILLE;
                     indexCourant = 0;
@@ -147,6 +148,9 @@ void loop() {
                     tempsPrecedentVeilleSD  = tempsActuel;
                     tempsPrecedentLecture   = tempsActuel;
                     tempsPrecedentAffichage = 0;
+                } else {
+                    modePrincipal = MODE_PARAMETRES;
+                    afficherModeParametres(seuil_tension_actuel);
                 }
             }
             break;
@@ -172,6 +176,17 @@ void loop() {
                 sauvegarderTamponSD(tampon, indexCourant);
                 etatActuel = VEILLE;
                 Serial.println("-> Retour en VEILLE.");
+            }
+            break;
+
+        case MODE_PARAMETRES:
+            if (delta != 0) {
+                seuil_tension_actuel = constrain(seuil_tension_actuel + delta * 0.01f, 0.0f, 6.0f);
+                afficherModeParametres(seuil_tension_actuel);
+            }
+            if (courtPresse) {
+                modePrincipal = MENU;
+                afficherMenu(selectionMenu);
             }
             break;
     }
