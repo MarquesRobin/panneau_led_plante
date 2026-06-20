@@ -50,12 +50,10 @@ bool initialiserSD() {
     if (!SD.begin(5, spi)) return false;
     
     if (!SD.exists(NOM_FICHIER_SD)) {
-        File dataFile = SD.open(NOM_FICHIER_SD, FILE_WRITE); 
-        if (dataFile) {
-            // Ajout de la colonne Valeur_Calculee
-            dataFile.println("Temps_ms,V0,V1,Valeur_Calculee");
-            dataFile.close();
-        }
+        File dataFile = SD.open(NOM_FICHIER_SD, FILE_WRITE);
+        if (!dataFile) return false;
+        dataFile.println("Temps_ms,V0,V1,Valeur_Calculee");
+        dataFile.close();
     }
     return true;
 }
