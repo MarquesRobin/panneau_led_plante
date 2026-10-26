@@ -2,9 +2,13 @@
 title: Sources des fiches techniques — Panneau LED horticole
 author: Robin Marques
 date: 2026-04-27
+updated: 2026-04-27
 type: reference
-status: actif
-tags: [datasheets, composants, sources]
+status: active
+tags:
+  - datasheets
+  - composants
+  - sources
 ---
 
 # Sources des fiches techniques
