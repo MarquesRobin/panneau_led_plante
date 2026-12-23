@@ -22,7 +22,7 @@ constexpr unsigned long SEUIL_DEBOUNCE      = 50;    // ms
 constexpr unsigned long DEBOUNCE_ENCODER_US = 100000; // µs — 1 compte par clic mécanique
 
 // --- Paramètres de détection ---
-constexpr float SEUIL_TENSION = 3.0;         // Seuil de déclenchement (Volts)
+constexpr float SEUIL_TENSION = 0.34;         // Seuil de déclenchement (Volts)
 constexpr int FREQUENCE_HZ = 20;             // Vitesse d'acquisition (Mesures par seconde)
 
 // --- Plages d'enregistrement ---
