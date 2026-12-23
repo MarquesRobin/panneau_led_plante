@@ -1,5 +1,7 @@
 # Panneau LED Horticole — Système de contrôle par fluorescence chlorophyllienne
 
+> **Dépôt archivé.** Le projet est terminé et ce dépôt ne recevra plus de mises à jour (dernier commit : 2026-12-23).
+
 Projet de fin d'études (GEI1052) réalisé à l'Université du Québec à Trois-Rivières (UQTR) en collaboration avec le laboratoire de physiologie végétale du Pr Guy Samson.
 
 ## Objectif

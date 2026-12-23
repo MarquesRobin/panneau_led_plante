@@ -2,9 +2,9 @@
 title: Instructions Claude — panneau_led_plante
 author: Robin Marques
 date: 2026-09-13
-updated: 2026-12-13
+updated: 2026-12-23
 type: instructions
-status: active
+status: archive
 tags:
   - claude
   - instructions
@@ -12,6 +12,8 @@ tags:
 ---
 
 # CLAUDE.md
+
+**Dépôt archivé : aucune mise à jour prévue (dernier commit le 2026-12-23).** Ne pas modifier ce dépôt sauf demande explicite de Robin.
 
 Workflow de session et conventions générales : voir `~/documents/CLAUDE.md`. Préfixe todo : `[PROJETS]`.
 
