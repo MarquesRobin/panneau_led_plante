@@ -18,3 +18,7 @@ circuit/*auto_saved*
 circuit/fp-info-cache
 circuit/*.kicad_prl
 circuit/*-backups/
+
+# Fabrication : cartes de perçage et archives redondantes avec les Gerbers
+circuit/fabrication/*.ps
+circuit/fabrication/*.zip
